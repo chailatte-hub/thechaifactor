@@ -1,0 +1,58 @@
+/* Shared styles for the mini demos used in the Playable explorations */
+.phone{width:min(320px,100%);background:#fff;border-radius:38px;padding:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 60px -30px rgba(30,20,90,.45)}
+.screen{border-radius:28px;overflow:hidden;background:#f6f6fb;min-height:540px;display:flex;flex-direction:column;font-size:15px;color:#191919}
+.status{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:13px;font-weight:600}
+.pad{padding:8px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ttl{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.d-cap{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cardrow{display:flex;gap:12px;align-items:center}
+.plastic{width:52px;height:34px;border-radius:6px;background:linear-gradient(135deg,#2d2a6b,#5046c5);flex:none}
+.cardrow b{display:block;font-size:15px}
+.cardrow small{color:#6f6f6b;font-size:12.5px;line-height:1.3;display:block}
+.ringbox{display:grid;place-items:center;position:relative;margin:2px auto}
+.ringbox svg{width:156px;height:156px;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-width:14}
+.ringbox .bg{stroke:#e7e6f6}
+.ringbox .fg{stroke:#5046c5;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.ringbox .fg.full{stroke:#d2453b}
+.ringtxt{position:absolute;text-align:center}
+.ringtxt b{display:block;font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ringtxt small{color:#6f6f6b;font-size:12.5px}
+.miles{display:flex;justify-content:space-between;font-size:14px;color:#6f6f6b}
+.miles b{color:#191919;font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{border:0;background:#5046c5;color:#fff;border-radius:14px;padding:11px 8px;font:600 14px Geist,system-ui,sans-serif;min-height:44px;cursor:pointer}
+.acts button.ghost{background:#fff;color:#5046c5;box-shadow:inset 0 0 0 1.5px #5046c5}
+.toast{background:#1f1c4d;color:#fff;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.4}
+.toast[hidden]{display:none}
+.d-fl{display:flex;flex-direction:column;gap:10px}
+.route{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:18px}
+.route small{display:block;color:#6f6f6b;font-weight:400;font-size:12px}
+.route .arr{color:#14879e}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1.5px solid #cfe3e8;background:#fff;border-radius:999px;padding:7px 12px;font:600 13px Geist,system-ui,sans-serif;min-height:36px;cursor:pointer;color:#191919}
+.chips button[aria-pressed=true]{background:#14879e;border-color:#14879e;color:#fff}
+.res{display:flex;flex-direction:column;gap:8px}
+.r{background:#fff;border-radius:16px;padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.r b{font-size:15px}
+.r .mi{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.r small{color:#6f6f6b;font-size:12.5px}
+.r .tx{text-align:right;white-space:nowrap}
+.badge{display:inline-block;background:#e2f2f5;color:#0d6475;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.empty{color:#6f6f6b;font-size:14px;text-align:center;padding:20px 8px}
+.d-nav{display:flex;flex-direction:column;gap:10px;flex:1}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 0 0 1px rgba(0,0,0,.06);align-self:center}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 18px;font:600 14px Geist,system-ui,sans-serif;min-height:40px;cursor:pointer;color:#191919}
+.seg button[aria-pressed=true]{background:#191919;color:#fff}
+.app{flex:1;display:flex;flex-direction:column;background:#f6f6fb;border-radius:18px;overflow:hidden}
+.app .body{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px}
+.blk{background:#fff;border-radius:14px;padding:12px;font-size:13.5px}
+.blk b{display:block;font-size:15px;margin-bottom:2px}
+.blk.hi{background:#2a2470;color:#fff}
+.blk.hi small{color:#cfcaf7}
+.app .nav{display:grid;background:#fff;border-top:1px solid #ecebf3;padding:9px 6px 12px}
+.app .nav span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#9a99a8}
+.app .nav span.on{color:#5046c5}
+.app .nav i{width:20px;height:20px;border-radius:7px;background:currentColor;opacity:.85}
+button:focus-visible{outline:3px solid #5046c5;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ringbox .fg{transition:none}}

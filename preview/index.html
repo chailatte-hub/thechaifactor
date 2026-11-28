@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheryl Chai, Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demos.css">
+<style>
+/* VOICE lowercase, calm, one thing at a time
+   IDEA a product walkthrough: the story scrolls, the phone stays and changes to the demo for whatever you're reading
+   PICTURE one sticky phone on a soft colour field that shifts with each project
+   COLOUR white page, ink, field colour per project: indigo mist, lagoon mist, lilac mist
+   TYPE Geist only, large lowercase statements
+   LAYOUT wide: story column left, sticky phone right; phone: each story carries its own demo inline */
+:root{--ink:#191919;--soft:#6f6f6b;--line:#ebebe8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid #5046c5;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.back{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;font-size:14px;color:var(--soft)}
+.back a{font-weight:600;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,96px)}
+.left{padding-bottom:20vh}
+.fold{position:relative;min-height:calc(100svh - 48px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,7vh,88px) max(4vw,16px) 40px;overflow:hidden;border-bottom:1px solid var(--line)}
+.fold canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.foldin{position:relative;max-width:1180px;width:100%;margin:0 auto;pointer-events:none}
+.foldin .pills{pointer-events:auto}
+.fold .nm{font-weight:600;margin:0 0 18px}
+.fold h1.say{font-size:clamp(34px,4.8vw,62px);line-height:1.04;letter-spacing:-.045em;font-weight:500;margin:0;max-width:15ch}
+.fold .cue{position:relative;max-width:1180px;width:100%;margin:28px auto 0;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.fold{min-height:auto;justify-content:flex-start;padding-bottom:36px}.fold canvas{position:relative;inset:auto;height:min(46svh,380px);width:calc(100% + 2 * max(4vw,16px));margin:0 calc(-1 * max(4vw,16px)) 8px}}
+.left{padding-top:8vh}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+.hero .nm{font-weight:600;margin:0 0 22px}
+.say{font-size:clamp(34px,4.8vw,62px);line-height:1.04;letter-spacing:-.045em;font-weight:500;margin:0;max-width:15ch}
+.say.dim{color:#a3a39e;margin-top:.3em}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.pills a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:500}
+.pills a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cue{margin-top:48px;font-size:15px;color:var(--soft)}
+.story{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--line)}
+.who{font-size:15px;color:var(--soft);margin-bottom:10px}
+.story h2{font-size:clamp(32px,3.6vw,48px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:0 0 16px;max-width:14ch}
+.story p{margin:0 0 14px;max-width:44ch;color:#3d3d3a}
+.nums{display:flex;gap:32px;flex-wrap:wrap;margin:20px 0}
+.nums b{display:block;font-size:clamp(28px,2.8vw,36px);letter-spacing:-.035em;font-weight:600;white-space:nowrap}
+.nums span{font-size:14px;color:var(--soft)}
+.read{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.try{font-size:14px;color:var(--soft);margin-top:18px}
+.dec{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px;max-width:46ch}
+.dec li{padding-left:16px;border-left:2px solid #c9a24a;color:#3d3d3a}
+.dec b{color:var(--ink);font-weight:600}
+.soon{font-size:15px;color:var(--soft)}
+.inline{display:none}
+.right{position:relative}
+.stick{position:sticky;top:4vh;height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+.field{position:absolute;inset:0;border-radius:32px;background:#f3f3f1;transition:background .5s ease}
+.stick>*:not(.field){position:relative}
+.steps{display:flex;gap:6px}
+.steps span{width:28px;height:4px;border-radius:2px;background:rgba(0,0,0,.12);transition:background .3s}
+.steps span.on{background:var(--ink)}
+.label{font-size:14px;color:#4b4b47;min-height:1.4em}
+.slot{width:100%;display:flex;justify-content:center}
+.slot .pad>div{animation:none}
+.shotwrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.phone.shot{width:min(290px,100%,calc((92vh - 200px) * .46));padding:10px;border-radius:44px;background:#111}
+.phone.shot .screen{min-height:0;background:#000;border-radius:34px;position:relative;cursor:pointer}
+.phone.shot img{display:block;width:100%;height:auto}
+.shotnav{display:flex;align-items:center;gap:10px}
+.shotnav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;font:600 18px Geist,sans-serif;cursor:pointer;color:#191919}
+.shotnav .dots{display:flex;gap:6px}
+.shotnav .dots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.2)}
+.shotnav .dots i.on{background:#191919}
+.shotcap{font-size:14px;color:#3d3d3a;text-align:center;max-width:30ch;min-height:2.8em;margin:0}
+.more{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+.more h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-.04em;font-weight:600;margin:0 0 18px}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}
+.list a:hover b{text-decoration:underline;text-underline-offset:3px}
+.list b{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.025em}
+.list span{color:var(--soft);display:block;font-size:15px}
+.list em{font-style:normal;color:var(--soft);font-size:15px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+@media(max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .right{display:none}
+  .inline{display:flex;justify-content:center;background:var(--f);border-radius:28px;padding:28px 12px;margin-top:24px}
+  .hero{min-height:auto;padding:48px 0 56px}
+  .story{min-height:auto;padding:56px 0}
+}
+@media(prefers-reduced-motion:reduce){.field,.steps span{transition:none}}
+</style>
+</head>
+<body>
+<section class="fold" aria-label="Intro">
+  <canvas id="glyphs" aria-hidden="true"></canvas>
+  <div class="foldin">
+    <p class="nm">cheryl chai</p>
+    <h1 class="say">i design the parts of fintech and travel that usually need a spreadsheet.</h1>
+    <p class="say dim">founding product designer at heymax.</p>
+    <div class="pills"><a href="https://www.linkedin.com/in/cherylchai/">linkedin</a></div>
+  </div>
+  <p class="cue">scroll for the work</p>
+</section>
+<div class="wrap">
+  <div class="grid">
+    <div class="left">
+
+
+      <section class="story" data-demo="cap" data-f="#ecebfb" data-label="Tap to spend. Sample card and numbers.">
+        <div class="who">HeyMax, 2025. Design lead with a PM and one engineer</div>
+        <h2>rebuilding trust in reward tracking</h2>
+        <p>Card caps, tiers and category rules are why mile chasers keep spreadsheets. When our tracking fell to 22% accuracy, I led the rebuild: get the rules right first, then show people where they stand.</p>
+        <div class="nums"><div><b>22 → 80%</b><span>accurate tracking</span></div><div><b>+167%</b><span>cards linked a day</span></div></div>
+        <a class="read" href="cs-card-maximiser.html">read the case study</a>
+        <div class="inline" style="--f:#ecebfb"></div>
+      </section>
+
+      <section class="story" data-demo="flight" data-f="#e2f2f5" data-label="Filter by programme or cabin. Sample results.">
+        <div class="who">HeyMax, 2026. Product designer with a PM and two engineers</div>
+        <h2>one search for award flights</h2>
+        <p>Redeeming miles meant checking programme after programme across browser tabs. We built one results list around what experienced redeemers check before they trust a result: miles, taxes, timing, and whether it's direct.</p>
+        <div class="nums"><div><b>86%</b><span>search conversion</span></div><div><b>35%</b><span>weekly retention</span></div></div>
+        <a class="read" href="https://www.thechaifactor.com/work/heymax-flight-search/">read the case study</a>
+        <div class="inline" style="--f:#e2f2f5"></div>
+      </section>
+
+      <section class="story" data-demo="nav" data-f="#f1edfd" data-label="Switch between the old and new navigation.">
+        <div class="who">HeyMax, 2025. Co-led design with 2 PMs and 10 engineers</div>
+        <h2>rebuilding heymax around what people came to do</h2>
+        <p>Four tabs mirrored our product sections, not what people came to do. After jobs-to-be-done workshops and user parties, we cut to earn and redeem, rebranded, and rebuilt the design system for mobile.</p>
+        <div class="nums"><div><b>-10%</b><span>support tickets</span></div><div><b>+30%</b><span>dev handover speed</span></div></div>
+        <a class="read" href="https://www.thechaifactor.com/work/heymax-rebranding/">read the case study</a>
+        <div class="inline" style="--f:#f1edfd"></div>
+      </section>
+      <section class="story" data-demo="first" data-f="#f6eedb" data-label="">
+        <div class="who">HeyMax, 2026. Led UX and copy across the membership flows</div>
+        <h2>a membership people don't feel punished by</h2>
+        <p>HeyMax First lets members draw miles upfront and earn them back later, across Silver, Gold, Platinum and Reserve tiers. Charging for something people already use is delicate, so every change of plan had to feel fair.</p>
+        <ul class="dec">
+          <li><b>Downgrades wait.</b> A lower tier starts at the next billing date, so nobody loses benefits they've paid for, and they can cancel the change.</li>
+          <li><b>Say what changes.</b> Every tier card shows exactly how many miles you'd gain or give up.</li>
+          <li><b>Pay how you like.</b> I designed card payments for the access fee, with the card fee shown before and after paying.</li>
+        </ul>
+        <span class="soon">case study coming soon</span>
+        <div class="inline" style="--f:#f6eedb"></div>
+      </section>
+    </div>
+
+    <aside class="right" aria-label="Live demo">
+      <div class="stick">
+        <div class="field" id="field"></div>
+        <div class="steps" id="steps"><span></span><span></span><span></span><span></span></div>
+        <div class="slot" id="slot"></div>
+        <div class="label" id="label"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="more">
+    <h2>more work</h2>
+    <div class="list">
+      <a href="https://www.thechaifactor.com/work/akira-design-system/"><div><b>akira design system</b><span>one system across ninja van's products</span></div><em>2022–24</em></a>
+      <a href="https://www.thechaifactor.com/work/improving-reports-on-dash/"><div><b>ninja dash reports</b><span>self-serve reports for shippers in six markets</span></div><em>2022–23</em></a>
+      <a href="https://www.thechaifactor.com/work/wuxiaworld/"><div><b>wuxiaworld</b><span>redesigning the reading site i used every night</span></div><em>2022</em></a>
+      <a href="https://www.thechaifactor.com/work/the-golden-duck/"><div><b>earlier work</b><span>agency campaigns and the golden duck</span></div><em>2020–22</em></a>
+            <a href="#" style="pointer-events:none"><div><b>partner redemptions</b><span>designing inside partner contracts: kast, pexx, qatar fast track</span></div><em>coming soon</em></a>
+    </div>
+  </section>
+  <footer><span>cheryl chai, singapore. trained in architecture, snowboards in winter.</span><a href="https://www.linkedin.com/in/cherylchai/">linkedin</a></footer>
+</div>
+
+<script>
+{
+  const cv = document.getElementById('glyphs'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SET = '$%+×=*#&?!/<>[]{}¥€£0123456789';
+  const rnd = () => SET[(Math.random() * SET.length) | 0];
+  let W = 0, H = 0, dpr = 1, cell = 14, cols = 0, rows = 0, cells = [], t0 = 0, mouse = {x: -999, y: -999}, running = false;
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const A = [255, 138, 0], B = [255, 45, 111];
+  function flower(c, cx, cy, R) {
+    c.fillStyle = '#000';
+    c.beginPath(); c.arc(cx, cy, R * 0.2, 0, Math.PI * 2); c.fill();
+    const w = R * 0.27, r0 = R * 0.33, r1 = R;
+    for (let k = 0; k < 8; k++) {
+      c.save(); c.translate(cx, cy); c.rotate(k * Math.PI / 4);
+      c.beginPath(); c.roundRect(-w / 2, -r1, w, r1 - r0, w / 2); c.fill();
+      c.restore();
+    }
+  }
+  function build() {
+    const rect = cv.getBoundingClientRect();
+    W = rect.width; H = rect.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cell = W < 600 ? 11 : 14;
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    const wide = W >= 900;
+    const cx = wide ? W * 0.7 : W * 0.5, cy = wide ? H * 0.47 : H * 0.5;
+    const R = wide ? Math.min(H * 0.42, W * 0.25) : Math.min(W * 0.42, H * 0.46);
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const oc = off.getContext('2d'); flower(oc, cx, cy, R);
+    const data = oc.getImageData(0, 0, W, H).data;
+    cells = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const px = Math.min(W - 1, (x + 0.5) * cell | 0), py = Math.min(H - 1, (y + 0.5) * cell | 0);
+      const inside = data[(py * W + px) * 4 + 3] > 128;
+      const tt = Math.max(0, Math.min(1, ((px - (cx - R)) + (py - (cy - R))) / (4 * R)));
+      cells.push({x: x * cell, y: y * cell, inside, ch: rnd(), col: `rgb(${mix(A, B, tt).join(',')})`, th: Math.random(), life: inside ? 0 : Math.random() * 0.8});
+    }
+    t0 = performance.now();
+    ctx.font = `500 ${cell * 0.92}px "Geist Mono", ui-monospace, monospace`;
+    ctx.textBaseline = 'top';
+    if (reduce) draw(performance.now() + 5000);
+  }
+  function draw(now) {
+    const p = Math.min(1, (now - t0) / 1600);
+    ctx.clearRect(0, 0, W, H);
+    for (const c of cells) {
+      const dx = c.x + cell / 2 - mouse.x, dy = c.y + cell / 2 - mouse.y, near = dx * dx + dy * dy < 4900;
+      if (c.inside) {
+        if (c.th > p) { if (Math.random() < 0.3) c.ch = rnd(); ctx.fillStyle = 'rgba(25,25,25,.18)'; ctx.fillText(c.ch, c.x, c.y); continue; }
+        if (near) { c.ch = rnd(); ctx.fillStyle = '#191919'; }
+        else { if (Math.random() < 0.012) c.ch = rnd(); ctx.fillStyle = c.col; }
+        ctx.fillText(c.ch, c.x, c.y);
+      } else {
+        if (near && Math.random() < 0.5) { c.life = 1; c.ch = rnd(); }
+        if (c.life > 0.02) { ctx.fillStyle = `rgba(25,25,25,${(c.life * 0.35).toFixed(3)})`; ctx.fillText(c.ch, c.x, c.y); c.life *= 0.93; }
+      }
+    }
+  }
+  let last = 0;
+  function loop(now) {
+    if (!running) return;
+    if (now - last > 33) { draw(now); last = now; }
+    requestAnimationFrame(loop);
+  }
+  const start = () => { if (reduce || running) return; running = true; requestAnimationFrame(loop); };
+  const stop = () => { running = false; };
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduce) draw(performance.now() + 5000); });
+  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  const vis = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()));
+  vis.observe(cv);
+  const ro = new ResizeObserver(() => { build(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { ro.observe(cv); });
+}
+
+{
+  const D = window.Demos;
+  const shots = {
+    cap: [['cm-1', 'Bonus caps tracked per category, with what\u2019s left this cycle'], ['cm-2', 'A bonus tracker for cards with minimum-spend rules'], ['cm-3', 'Every transaction shows its merchant code, with a way to flag errors']],
+    flight: [['fs-1', 'Search for award seats straight from home'], ['fs-2', 'A first-run explainer for people new to flying with miles'], ['fs-3', 'Flexible search across programmes, airlines and stops'], ['fs-4', 'Options across programmes, with the best value marked']],
+    nav: [['rb-1', 'Earn: the new home, built around ways to earn'], ['rb-2', 'Redeem: transfers, vouchers and flights in one place']],
+    first: [['hf-1', 'A new member: the whole miles pool, nothing drawn yet'], ['hf-2', 'Gold: what\u2019s left to draw, the fee paid so far, and a way to reclaim it'], ['hf-3', 'Changing tier shows exactly how many miles you\u2019d give up'], ['hf-4', 'A downgrade waits until the paid period ends, and can be cancelled']]
+  };
+  const mount = (el, kind) => {
+    const list = shots[kind]; let i = 0;
+    el.innerHTML = `<div class="shotwrap"><div class="phone shot"><div class="screen"><img alt=""></div></div><p class="shotcap"></p><div class="shotnav"><button type="button" class="pv" aria-label="Previous screen">\u2039</button><span class="dots">${list.map(() => '<i></i>').join('')}</span><button type="button" class="nx" aria-label="Next screen">\u203a</button></div></div>`;
+    const img = el.querySelector('img'), cap = el.querySelector('.shotcap'), dots = [...el.querySelectorAll('.dots i')];
+    list.forEach(([f]) => { const pre = new Image(); pre.src = `img/screens/${f}.jpg`; });
+    const show = () => { const [f, c] = list[i]; img.src = `img/screens/${f}.jpg`; img.alt = c; cap.textContent = c; dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+    const go = d => { i = (i + d + list.length) % list.length; show(); };
+    el.querySelector('.pv').addEventListener('click', () => go(-1));
+    el.querySelector('.nx').addEventListener('click', () => go(1));
+    el.querySelector('.screen').addEventListener('click', () => go(1));
+    show();
+  };
+  const stories = [...document.querySelectorAll('.story')];
+  stories.forEach(s => mount(s.querySelector('.inline'), s.dataset.demo));
+  const slot = document.getElementById('slot'), field = document.getElementById('field'), label = document.getElementById('label');
+  const steps = [...document.querySelectorAll('#steps span')];
+  let current = -1;
+  const activate = i => {
+    if (i === current) return;
+    current = i;
+    const s = stories[i];
+    mount(slot, s.dataset.demo);
+    field.style.background = s.dataset.f;
+    label.textContent = '';
+    steps.forEach((x, j) => x.classList.toggle('on', j === i));
+  };
+  activate(0);
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) activate(stories.indexOf(e.target));
+  }, {rootMargin: '-45% 0px -45% 0px'});
+  stories.forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>

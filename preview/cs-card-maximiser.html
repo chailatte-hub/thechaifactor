@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Maximiser Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE lowercase, calm, decision-first; same family as the sticky phone homepage
+   IDEA a product walkthrough you read like a short essay; the phone keeps up with you
+   PICTURE first fold: a ring made of scrambled symbols that fills from 22% to 80%, the accuracy story in one image
+   COLOUR white, ink, heymax indigo for the ring and decisions, indigo mist behind the sticky phone
+   TYPE Geist for everything, Geist Mono only inside the glyph canvas
+   LAYOUT fold: title top left, ring right; body: article left, sticky phone right; phones: images inline */
+:root{--ink:#191919;--soft:#6f6f6b;--line:#ebebe8;--indigo:#5046c5;--mist:#ecebfb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;font-size:14px;color:var(--soft)}
+.bar a{font-weight:600;color:var(--ink);text-decoration:none}
+.fold{position:relative;min-height:calc(100svh - 48px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,6vh,72px) max(4vw,16px) 36px;overflow:hidden;border-bottom:1px solid var(--line)}
+.fold canvas{position:absolute;inset:0;width:100%;height:100%}
+.fin{position:relative;max-width:1180px;width:100%;margin:0 auto;pointer-events:none}
+.co{font-size:15px;color:var(--soft);margin:0 0 14px}
+h1{font-size:clamp(38px,5.4vw,72px);line-height:1;letter-spacing:-.05em;font-weight:600;margin:0;max-width:11ch}
+.sum{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:#3d3d3a;margin:22px 0 0;max-width:34ch}
+.meta{position:relative;max-width:1180px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+.meta b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.ringlabel{position:absolute;text-align:center;pointer-events:none}
+.ringlabel b{display:block;font-size:clamp(40px,5vw,64px);letter-spacing:-.05em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.ringlabel span{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.fold{min-height:auto;justify-content:flex-start}.fold canvas{position:relative;inset:auto;height:min(44svh,360px);width:calc(100% + 2 * max(4vw,16px));margin:0 calc(-1 * max(4vw,16px)) 12px}.meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.results b{display:block;font-size:clamp(34px,4vw,52px);letter-spacing:-.045em;font-weight:600;line-height:1;white-space:nowrap}
+.results span{display:block;margin-top:8px;font-size:15px;color:var(--soft);max-width:22ch}
+@media(max-width:640px){.results{grid-template-columns:minmax(0,1fr)}}
+.body{max-width:880px;margin:0 auto}
+article{padding:clamp(24px,4vw,48px) 0 10vh}
+.sec{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h2{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.04em;font-weight:600;margin:0 0 16px;max-width:18ch}
+.sec p{max-width:56ch;color:#333330;margin:0 0 14px}
+.sec .k{font-size:15px;color:var(--soft);margin-bottom:10px}
+.bars{display:grid;gap:14px;margin:24px 0;max-width:520px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.bars i{grid-column:1/-1;height:12px;border-radius:6px;background:#efeff3;position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--indigo));border-radius:6px}
+.bars b{font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:24px 0}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.opt.pick{border-color:var(--indigo);background:var(--mist)}
+.opt small{font-size:13px;color:var(--soft);font-weight:500;display:block;margin-bottom:6px}
+.opt.pick small{color:var(--indigo)}
+.opt b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.opt p{font-size:15px;margin:0;color:#4a4a46}
+figure{margin:24px 0}
+figure img{border-radius:18px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.dec{border-left:3px solid var(--indigo);padding:4px 0 4px 18px;margin:24px 0}
+.dec small{font-size:13px;color:var(--indigo);font-weight:600;display:block;margin-bottom:4px}
+.dec p{margin:0 0 6px}
+.dec p:last-child{margin:0}
+.imp{margin:22px 0;display:grid;gap:0;max-width:560px}
+.imp div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.imp dt{color:#4a4a46}
+.imp dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+blockquote{margin:28px 0;font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.025em;max-width:24ch}
+blockquote cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:10px;letter-spacing:0}
+.learn{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px;max-width:56ch}
+.learn li b{display:block;font-size:18px;letter-spacing:-.02em}
+.learn li{color:#3d3d3a}
+.right{position:relative}
+.stick{position:sticky;top:4vh;height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.field{position:absolute;inset:0;border-radius:32px;background:var(--mist)}
+.stick>*:not(.field){position:relative}
+.phone{width:min(280px,100%,calc((92vh - 190px) * .46));padding:10px;border-radius:44px;background:#111}
+.phone .screen{border-radius:34px;overflow:hidden;background:#000;cursor:pointer}
+.phone img{width:100%;height:auto}
+.cap{font-size:14px;color:#3d3d3a;text-align:center;max-width:28ch;min-height:2.8em;margin:0}
+.nav{display:flex;align-items:center;gap:10px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;font:600 18px Geist,sans-serif;cursor:pointer;color:var(--ink)}
+.nav .dots{display:flex;gap:6px}
+.nav .dots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.2)}
+.nav .dots i.on{background:var(--ink)}
+.inl{display:none}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:clamp(24px,4vw,48px);align-items:center;margin:24px 0}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:clamp(20px,4vw,40px);margin:28px 0;background:var(--mist);border-radius:28px;padding:clamp(20px,4vw,36px);justify-content:center}
+figure.ph{margin:0}
+figure.ph .phone{width:100%;padding:8px;border-radius:38px;background:#111}
+figure.ph .phone img{border-radius:30px;border:0}
+figure.ph figcaption{text-align:center}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.pair figure.ph{max-width:260px;margin:0 auto}.phones{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px}}
+.next{display:block;text-decoration:none;border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0}
+.next small{font-size:15px;color:var(--soft)}
+.next b{display:block;font-size:clamp(30px,4vw,52px);letter-spacing:-.045em;font-weight:600;line-height:1.05;margin-top:6px}
+.next:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="bar"><a href="index.html">cheryl chai</a><span>case study 1 of 3, about a 5-minute read</span></div></div>
+
+<section class="fold" aria-label="Summary">
+  <canvas id="glyphs" aria-hidden="true"></canvas>
+  <div class="ringlabel" id="rl" aria-hidden="true"><b id="pct">22%</b><span>tracked accurately</span></div>
+  <div class="fin">
+    <p class="co">card maximiser, heymax</p>
+    <h1>rebuilding trust in reward tracking</h1>
+    <p class="sum">When our tracking fell to 22% accuracy on linked Visa cards, I led the rebuild. We fixed the rules before adding a single feature, and accuracy reached 80%.</p>
+  </div>
+  <div class="meta">
+    <div><b>role</b>product designer, design lead</div>
+    <div><b>team</b>pm, one full-stack engineer</div>
+    <div><b>timeline</b>1 month, then phases</div>
+    <div><b>scope</b>strategy, prototyping, testing, delivery</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="results">
+    <div><b>22 → 80%</b><span>linked Visa cards tracked accurately</span></div>
+    <div><b>+167%</b><span>cards linked per day, 75 to 200</span></div>
+    <div><b>30 → 39%</b><span>new-user week-2 retention</span></div>
+  </div>
+
+  <div class="body">
+    <article>
+      <section class="sec" data-shots="cm-0">
+        <div class="k">the problem</div>
+        <h2>a tracker that was wrong more often than right</h2>
+        <p>Card Maximiser tells people how many miles they're earning on each card. When accuracy dropped to 22% of linked Visa cards, it stopped being a utility and started becoming a liability. For a product like this, accuracy isn't a feature. It's the reason anyone trusts it.</p>
+        <p>The demand was still there:</p>
+        <div class="bars">
+          <div><span>weekly active users searching for the best card</span><b>80%</b><i style="--w:80%"></i></div>
+          <div><span>weekly active users viewing their linked cards</span><b>26%</b><i style="--w:26%"></i></div>
+          <div><span>linked Visa cards tracked accurately</span><b>22%</b><i style="--w:22%;--c:#d2453b"></i></div>
+        </div>
+        <p>The problem wasn't interest. It was credibility.</p>
+      </section>
+
+      <section class="sec" data-shots="cm-0">
+        <div class="k">the tension</div>
+        <h2>simplify the model, or take on the complexity</h2>
+        <p>Miles rules are notoriously messy: sub-caps, tiered minimum spends, merchant code exclusions, bonus windows and overlapping categories. Most people rely on spreadsheets or Telegram groups because no tool gets it fully right.</p>
+        <div class="opts">
+          <div class="opt"><small>option a</small><b>simplify the model</b><p>Faster to ship, but we'd stay partly wrong, and wrong is what broke trust.</p></div>
+          <div class="opt pick"><small>what we chose</small><b>rebuild the reward engine</b><p>Model the real rules properly, even though nothing new ships for a while.</p></div>
+        </div>
+        <figure><img src="img/complications.jpg" alt="Spreadsheet of cards and their bonus rules, broken down into base earn rate, category bonus, monthly cap, sub-cap, merchant code exclusions, tiered minimum spend and promotional overrides" loading="lazy"><figcaption>Every card's rules, broken into the seven building blocks the engine needed to support.</figcaption></figure>
+      </section>
+
+      <section class="sec" data-shots="cm-1">
+        <div class="k">phase 1</div>
+        <h2>accuracy before growth</h2>
+        <p>I worked with engineering on how reward rules should be structured, so one card could carry several bonus categories, caps and spend tiers at once.</p>
+        <div class="pair">
+          <div><div class="dec" style="margin-top:0"><small>decision</small><p><b>Review rules before they go live.</b> We built tooling to upload a card's T&amp;Cs, generate test cases and review rule changes before publishing them.</p><p>Trade-off: phase 1 shipped no new user-facing features.</p></div>
+          <p>Accuracy went from 22% to 80% of linked Visa cards, which gave us the foundation for everything after.</p></div>
+          <figure class="ph"><div class="phone"><img src="img/screens/cm-1.jpg" alt="The new card page with separate caps for overseas spend and petrol" loading="lazy"></div><figcaption>One card, several bonus categories, each with its own cap and minimum spend.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="sec" data-shots="cm-2,cm-3">
+        <div class="k">phase 2</div>
+        <h2>make optimisation visible</h2>
+        <p>With data we could trust, the card page moved from passive tracking to active help: progress towards each cap and minimum spend, reminders for annual fees and benefits, and transaction details people can check for themselves.</p>
+        <figure><img src="img/beforeafter-l.jpg" alt="Before and after of the card page: one generic cap ring before, separate category caps and minimum spend after" loading="lazy"><figcaption>Before, every card followed the same logic. After, each category shows its own cap and minimum spend.</figcaption></figure>
+        <div class="phones">
+          <figure class="ph"><div class="phone"><img src="img/screens/cm-2.jpg" alt="Bonus tracker with minimum spend progress" loading="lazy"></div><figcaption>A bonus tracker for cards with minimum-spend rules.</figcaption></figure>
+          <figure class="ph"><div class="phone"><img src="img/screens/cm-3.jpg" alt="Transaction detail showing the merchant code" loading="lazy"></div><figcaption>Each transaction shows its merchant code, with a way to flag errors.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="sec" data-shots="cm-1,cm-2,cm-3">
+        <div class="k">impact</div>
+        <h2>engagement that stayed after the spike</h2>
+        <dl class="imp">
+          <div><dt>weekly unique card page viewers</dt><dd>2.3k → 5.2k</dd></div>
+          <div><dt>cards linked per day</dt><dd>75 → 200</dd></div>
+          <div><dt>new-user week-2 retention</dt><dd>30% → 39%</dd></div>
+          <div><dt>monthly active users</dt><dd>45k → 47k, still rising</dd></div>
+        </dl>
+        <p>Engagement held after the launch spike, which told us accurate tracking was building a habit, not just curiosity.</p>
+        <blockquote>"a much better way of doing things"<cite>TheMileLion, on support for complex cards like UOB PPV and UOB VS</cite></blockquote>
+      </section>
+
+      <section class="sec" data-shots="cm-1,cm-2,cm-3">
+        <div class="k">what i learned</div>
+        <h2>trust is the feature</h2>
+        <ul class="learn">
+          <li><b>Accuracy first.</b> Reliable data drove engagement more than any feature we could have added on top.</li>
+          <li><b>Complexity is the opportunity.</b> The rules everyone else simplifies are exactly what mile chasers need help with.</li>
+          <li><b>Visibility changes behaviour.</b> Once people could see their caps, they started spending differently.</li>
+        </ul>
+        <p style="margin-top:20px">Next: AI-powered spend insights, issuer campaigns inside Card Maximiser, and coverage for Mastercard and Amex.</p>
+      </section>
+    </article>
+
+  </div>
+
+  <a class="next" href="index.html"><small>next case study</small><b>one search for award flights</b></a>
+  <footer><span>cheryl chai, singapore</span><a href="https://www.linkedin.com/in/cherylchai/">linkedin</a></footer>
+</div>
+
+<script>
+{
+  const cv = document.getElementById('glyphs'), ctx = cv.getContext('2d'), rl = document.getElementById('rl'), pct = document.getElementById('pct');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SET = '$%+×=*#&?!/<>[]{}¥€£0123456789';
+  const rnd = () => SET[(Math.random() * SET.length) | 0];
+  let W = 0, H = 0, cell = 14, cells = [], t0 = 0, mouse = {x: -999, y: -999}, running = false, cx = 0, cy = 0;
+  function build() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cell = W < 600 ? 11 : 14;
+    const wide = W >= 900;
+    cx = wide ? W * 0.72 : W * 0.5; cy = wide ? H * 0.45 : H * 0.5;
+    const R = wide ? Math.min(H * 0.36, W * 0.22) : Math.min(W * 0.4, H * 0.44), w = R * 0.26;
+    cells = [];
+    for (let y = 0; y < H; y += cell) for (let x = 0; x < W; x += cell) {
+      const dx = x + cell / 2 - cx, dy = y + cell / 2 - cy, d = Math.hypot(dx, dy);
+      if (d < R - w || d > R) continue;
+      let a = Math.atan2(dx, -dy) / (Math.PI * 2); if (a < 0) a += 1;
+      cells.push({x, y, a, ch: rnd()});
+    }
+    rl.style.left = (cx - 120) + 'px'; rl.style.width = '240px';
+    rl.style.top = (cv.offsetTop + cy - 40) + 'px';
+    ctx.font = `500 ${cell * 0.92}px "Geist Mono", ui-monospace, monospace`; ctx.textBaseline = 'top';
+    t0 = performance.now();
+    if (reduce) draw(t0 + 9e9);
+  }
+  function draw(now) {
+    const p = Math.min(1, Math.max(0, (now - t0 - 500) / 1800)), ease = 1 - (1 - p) ** 3;
+    const fill = 0.22 + (0.80 - 0.22) * ease;
+    pct.textContent = Math.round(fill * 100) + '%';
+    ctx.clearRect(0, 0, W, H);
+    for (const c of cells) {
+      const near = (c.x + cell / 2 - mouse.x) ** 2 + (c.y + cell / 2 - mouse.y) ** 2 < 4900;
+      if (near || Math.random() < 0.015) c.ch = rnd();
+      ctx.fillStyle = near ? '#191919' : c.a <= fill ? '#5046c5' : 'rgba(25,25,25,.16)';
+      ctx.fillText(c.ch, c.x, c.y);
+    }
+  }
+  let last = 0;
+  const loop = now => { if (!running) return; if (now - last > 33) { draw(now); last = now; } requestAnimationFrame(loop); };
+  const vis = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !reduce) { if (!running) { running = true; requestAnimationFrame(loop); } } else running = false; }));
+  vis.observe(cv);
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  const ro = new ResizeObserver(build);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => ro.observe(cv));
+}
+</script>
+</body>
+</html>
