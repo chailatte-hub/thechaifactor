@@ -1,0 +1,3 @@
+# Pages carry a noindex tag. Crawlers must be allowed in to read it.
+User-agent: *
+Allow: /

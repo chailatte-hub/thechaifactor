@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About | Cheryl Chai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* About: one person, many hats. The headline cycles through them; each hat is a card with a small symbol drawing. */
+.top{padding:clamp(48px,10vh,120px) 0 clamp(40px,6vw,72px)}
+.top h1{font-family:var(--display);font-size:clamp(40px,5.2vw,80px);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:0;max-width:14ch}
+.top h1 .w:first-child.cyc .c:not(.s){color:var(--ink)}
+.top .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#3a3936;margin:28px 0 0;max-width:46ch}
+.top .lead em{font-style:normal;color:var(--red)}
+.hats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);padding:0 0 clamp(64px,8vw,110px)}
+.hat{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:270px;padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.hat:nth-child(4n+1){transform:rotate(-.8deg)}
+.hat:nth-child(4n+2){transform:rotate(.6deg)}
+.hat:nth-child(4n+3){transform:rotate(-.4deg)}
+.hat:nth-child(4n){transform:rotate(.9deg)}
+.hat:hover{transform:rotate(0) translateY(-4px);border-color:var(--red)}
+.hat pre{margin:26px 0 0;font:600 15px/1.25 "Geist Mono",ui-monospace,monospace;color:var(--red);white-space:pre;min-height:96px}
+.hat b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.15;margin-top:20px}
+.hat span{display:block;font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
+.hat i{position:absolute;top:18px;right:20px;font-style:normal;font-size:13px;color:var(--faint)}
+.hat .out{position:absolute;top:14px;right:16px;z-index:2;font-size:13px;color:var(--red);text-decoration:none;padding:4px 8px;border-radius:999px;border:1px solid var(--red-soft);background:#fff}
+.hat .out:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.cols h2{font-family:var(--display);font-size:clamp(26px,2.6vw,36px);letter-spacing:-.035em;font-weight:700;margin:0;line-height:1.05}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.jobs li:first-child{padding-top:0}
+.jobs b{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.jobs span{color:var(--soft)}
+.jobs em{font-style:normal;color:var(--faint);font-size:15px;white-space:nowrap;grid-row:1 / span 2;grid-column:2}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(40px,6vw,96px);align-items:center}
+.top h1{max-width:12ch}
+.deck{position:relative;height:360px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.deck:focus-visible .hat.top1{outline:2px solid var(--red);outline-offset:4px}
+.deck .hat{position:absolute;inset:0 56px 24px 56px;min-height:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .3s;box-shadow:0 1px 0 var(--line)}
+.deck .hat.top1{box-shadow:0 18px 40px -24px rgba(30,20,10,.35)}
+.deck .hat.gone{transform:translateX(120%) rotate(18deg)!important;opacity:0}
+.deck .hat:hover{border-color:var(--line)}
+.deck .hat.top1:hover{border-color:var(--red)}
+.deck .hat:not(.top1)>*{visibility:hidden}
+.count{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:14px;color:var(--faint)}
+.count span{color:var(--red);font-weight:500}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.deck{max-width:380px;width:100%;margin:12px auto 0}}
+
+@media(max-width:1000px){.hats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.hats{grid-template-columns:minmax(0,1fr)}.hat{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hat{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a class="logo" href="index.html"><img src="img/logo.png" alt="thechaifactor"></a><div class="links"><a href="index.html#work">Work</a><a href="about.html" aria-current="page">About</a><a href="mailto:cherylchaixy@gmail.com">Email</a></div></nav>
+
+  <header class="top">
+    <div class="tx"><h1 id="hi">Part-time product designer.</h1>
+    <p class="lead">Okay, full-time product designer. But I also wear a lot of hats, and every one of them makes me a better designer. Tap the deck to <em>flip through them</em>.</p></div>
+    <div class="deck" id="deck" role="button" tabindex="0" aria-label="Hats I wear. Press to see the next one.">
+<div class="hat" tabindex="-1"><i>day job</i><pre> +---------+
+ | [ ] [ ] |
+ | [ ] [ ] |
+ +----+----+
+      |</pre><div><b>Product designer</b><span>Founding designer at HeyMax. Before that, Ninja Van and Eightfour.</span></div></div>
+<div class="hat" tabindex="-1"><i>past life</i><pre>    /\
+   /  \
+  /____\
+  | [] |
+  |_[]_|</pre><div><b>Ex-architect</b><span>Started out designing buildings. Still think in floor plans and how people move.</span></div></div>
+<div class="hat" tabindex="-1"><a class="out" href="https://cai-studios.com">cai-studios.com ↗</a><pre> [##] [%%]
+ [==] [**]
+ [::] [@@]</pre><div><b>Colour analyst</b><span>I run cai studios, personal colour analysis in Singapore, at your home.</span></div></div>
+<div class="hat" tabindex="-1"><i>winter</i><pre>      o
+     /|\_
+    _/ \
+  &lt;=======&gt;</pre><div><b>Snowboarder</b><span>Last seen in Aizu. Mostly upright, occasionally face first in the snow.</span></div></div>
+<div class="hat" tabindex="-1"><i>summer</i><pre>     o
+    /|\
+   _/ \_
+ ~&lt;=====&gt;~
+ ~~~~~~~~~~</pre><div><b>Wakesurfer</b><span>Behind a boat since 2023, chasing the sun.</span></div></div>
+<div class="hat" tabindex="-1"><i>weekends</i><pre>   ____
+ _|[__]|___
+ |  (O)   |
+ |________|</pre><div><b>Photographer</b><span>Polaroids, shoots, and sometimes on the other side of the camera.</span></div></div>
+<div class="hat" tabindex="-1"><i>always</i><pre>      __|__
+ --o--(___)--o--
+       |</pre><div><b>Traveller</b><span>Italy, Bangkok, Japan, and wherever miles take me next.</span></div></div>
+<div class="hat" tabindex="-1"><a class="out" href="https://cherylchai.com">cherylchai.com ↗</a><pre>   _______
+  /_______\
+   | | | |
+   |_|_|_|
+  [_______]</pre><div><b>Museum curator</b><span>Of one museum: mine. My hobbies, hung as artworks.</span></div></div>
+  </div>
+  </header>
+
+  <section class="cols">
+    <h2>Experience</h2>
+    <ul class="jobs">
+      <li><b>HeyMax</b><span>Founding product designer</span><em>Sep 2024 to now</em></li>
+      <li><b>Ninja Van</b><span>Product designer</span><em>Jul 2022 to Aug 2024</em></li>
+      <li><b>Wuxiaworld</b><span>Design consultant</span><em>Apr 2020 to Nov 2025</em></li>
+      <li><b>Eightfour Digital</b><span>Senior UX designer</span><em>Feb 2020 to Jul 2022</em></li>
+      <li><b>Commonwerkz Studio</b><span>Architectural design associate</span><em>Apr 2018 to Jan 2020</em></li>
+    </ul>
+  </section>
+
+  <footer class="hello">
+    <p class="kao" aria-hidden="true"><span class="f1">♪(┌・。・)┌</span><span class="f2">└(・。・└)♪</span></p>
+    <p class="say-hi">Say hi and let's work together!<br>Connect with me on <a href="https://www.linkedin.com/in/cherylchai/">LinkedIn</a> or <a href="mailto:cherylchaixy@gmail.com">email</a>.</p>
+    <span class="star" aria-hidden="true">❋</span>
+    <div class="row"><span>Cheryl Chai, Singapore</span><span>© thechaifactor 2026</span></div>
+  </footer>
+</div>
+<script src="decode.js"></script>
+<script>
+  Decode(document.getElementById('hi'), {every: 2200, cycles: [
+    {match: 'Part-time', words: ['Part-time', 'Part-time', 'Part-time', 'Part-time', 'Part-time', 'Part-time', 'Retired', 'Part-time'], every: 2200},
+    {match: 'product\u00a0designer.', words: ['product\u00a0designer.', 'colour\u00a0analyst.', 'snowboarder.', 'wakesurfer.', 'photographer.', 'traveller.', 'architect.', 'museum\u00a0curator.']}
+  ]});
+  const SET = '$%+×=*#&?!/<>[]{}¥€£0123456789';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const deck = document.getElementById('deck');
+  let cards = [...deck.querySelectorAll('.hat')], idx = 0, busy = false;
+  const FAN = [[-38, 12, -8, .95], [24, -8, 5, .94], [-60, 26, -13, .9], [48, 18, 11, .89], [-14, -14, -3, .87], [72, 34, 16, .85], [-84, 4, -17, .83]];
+  const TOP = [-2.5, 1.5, -1, 3, -3, 2, -1.5, 2.5];
+  const layout = () => cards.forEach((c, i) => {
+    c.classList.toggle('top1', i === 0);
+    c.style.zIndex = String(cards.length - i);
+    const f = i === 0 ? [0, 0, TOP[idx % TOP.length], 1] : FAN[Math.min(i - 1, FAN.length - 1)];
+    c.style.transform = `translate(${f[0]}px, ${f[1]}px) rotate(${f[2]}deg) scale(${f[3]})`;
+    c.style.opacity = i > FAN.length ? '0' : '1';
+    c.querySelectorAll('a').forEach(a => { a.tabIndex = i === 0 ? 0 : -1; a.style.pointerEvents = i === 0 ? '' : 'none'; });
+  });
+  const scramble = pre => {
+    if (reduce) return;
+    const orig = pre.dataset.o || (pre.dataset.o = pre.textContent); let n = 0;
+    const t = setInterval(() => { n++; pre.textContent = n > 7 ? orig : [...orig].map(c => /\s/.test(c) || Math.random() > 0.35 ? c : SET[(Math.random() * SET.length) | 0]).join(''); if (n > 7) clearInterval(t); }, 55);
+  };
+  const next = () => {
+    if (busy) return; busy = true;
+    const top = cards[0]; top.classList.add('gone');
+    setTimeout(() => {
+      cards.push(cards.shift()); idx = (idx + 1) % cards.length;
+      top.classList.remove('gone'); top.style.transition = 'none'; layout();
+      requestAnimationFrame(() => { top.style.transition = ''; busy = false; });
+      scramble(cards[0].querySelector('pre'));
+    }, reduce ? 0 : 380);
+  };
+  deck.addEventListener('click', e => { if (e.target.closest('a.out')) return; e.preventDefault(); next(); });
+  deck.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); next(); } });
+  layout();
+</script>
+</body>
+</html>

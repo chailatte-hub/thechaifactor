@@ -1,10 +1,10 @@
-# thechaifactor.com
+# thechaifactor
 
-Static export of Cheryl Chai's portfolio, moved off Webflow.
+Cheryl Chai's product design portfolio, served by GitHub Pages at www.thechaifactor.com.
 
-- `index.html`, `about/`, `work/<project>/` — one folder per page, so URLs stay the same as on Webflow.
-- `assets/css/site.css` — the original Webflow stylesheet.
-- `assets/js/` — Webflow's runtime (mobile menu + scroll animations) and jQuery.
-- `assets/images/` — all images, with smaller `-p-<width>` copies for faster loading.
+- `/` — the current site (2026 redesign): `index.html`, `about.html` and `cs-*.html` case studies, with `site.css`, `cs.css`, and small scripts (`decode.js`, `snow.js`, `reveal.js`).
+- `/archive/2022/` — the previous site, moved off Webflow in 2026, still browsable.
+- `/about/` and `/work/*` — redirects from the old URLs to the new pages.
+- Branch `archive-webflow-2022` — the old site exactly as it was live, for a full revert.
 
-No build step: any static host (Cloudflare Pages, GitHub Pages, Netlify) can serve the repo root as-is.
+All pages carry `noindex` so search engines don't list them.

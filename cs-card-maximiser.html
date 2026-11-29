@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Card Maximiser Case Study</title>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cs.css">
+</head>
+<body>
+<div class="wrap"><nav class="nav"><a class="logo" href="index.html"><img src="img/logo.png" alt="thechaifactor"></a><div class="links"><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a><a href="mailto:cherylchaixy@gmail.com">Email</a></div></nav></div>
+<div class="wrap">
+<section aria-label="Summary" class="intro body">
+<p class="co"><b>Card Maximiser</b>, 2025</p>
+<h1>Rebuilding trust in reward tracking</h1>
+<p class="sum">When our tracking fell to 22% accuracy on linked Visa cards, a PM, an engineer and I rebuilt it together. We fixed the rules before adding a single feature, and accuracy reached 80%.</p>
+<div class="facts">
+<div><h2>My role</h2><p>Product designer</p><p>PM, one full-stack engineer</p><p>1 month, then phases</p></div>
+<div><h2>Results</h2><ul><li><b>22 → 80%</b>linked Visa cards tracked accurately</li><li><b>+167%</b>cards linked per day</li><li><b>+9 pts</b>new-user week-2 retention</li></ul></div>
+</div>
+</section>
+<figure class="hero-img body"><img src="img/covers/card.jpg" alt=""></figure>
+<div class="body">
+<article>
+<section class="sec" data-shots="cm-0">
+<div class="k">The problem</div>
+<h2>A tracker that was wrong more often than right</h2>
+<p>Card Maximiser tells people how many miles they're earning on each card. When accuracy dropped to 22% of linked Visa cards, it stopped being a utility and started becoming a liability. For a product like this, accuracy isn't a feature. It's the reason anyone trusts it.</p>
+<p>The demand was still there:</p>
+<div class="bars">
+<div><span>weekly active users searching for the best card</span><b>80%</b><i style="--w:80%"></i></div>
+<div><span>weekly active users viewing their linked cards</span><b>26%</b><i style="--w:26%"></i></div>
+<div><span>linked Visa cards tracked accurately</span><b>22%</b><i style="--w:22%;--c:#c9c3b9"></i></div>
+</div>
+<p>The problem wasn't interest. It was credibility.</p>
+</section>
+<section class="sec" data-shots="cm-0">
+<div class="k">The tension</div>
+<h2>Simplify the model, or take on the complexity</h2>
+<p>Miles rules are notoriously messy: sub-caps, tiered minimum spends, merchant code exclusions, bonus windows and overlapping categories. Most people rely on spreadsheets or Telegram groups because no tool gets it fully right.</p>
+<div class="opts">
+<div class="opt"><small>Option a</small><b>Simplify the model</b><p>Faster to ship, but we'd stay partly wrong, and wrong is what broke trust.</p></div>
+<div class="opt pick"><small>What we chose</small><b>Rebuild the reward engine</b><p>Model the real rules properly, even though nothing new ships for a while.</p></div>
+</div>
+<figure><img alt="Spreadsheet of cards and their bonus rules, broken down into base earn rate, category bonus, monthly cap, sub-cap, merchant code exclusions, tiered minimum spend and promotional overrides" loading="lazy" src="img/complications.jpg"/><figcaption>Every card's rules, broken into the seven building blocks the engine needed to support.</figcaption></figure>
+</section>
+<section class="sec" data-shots="cm-1">
+<div class="k">Phase 1</div>
+<h2>Accuracy before growth</h2>
+<p>I worked with engineering on how reward rules should be structured, so one card could carry several bonus categories, caps and spend tiers at once.</p>
+<div class="pair">
+<div><div class="dec" style="margin-top:0"><small>Decision</small><p><b>Review rules before they go live.</b> We built tooling to upload a card's T&amp;Cs, generate test cases and review rule changes before publishing them.</p><p>Trade-off: phase 1 shipped no new user-facing features.</p></div>
+<p>Accuracy went from 22% to 80% of linked Visa cards, which gave us the foundation for everything after.</p></div>
+<figure class="ph"><div class="phone"><img alt="The new card page with separate caps for overseas spend and petrol" loading="lazy" src="img/screens/cm-1.jpg"/></div><figcaption>One card, several bonus categories, each with its own cap and minimum spend.</figcaption></figure>
+</div>
+</section>
+<section class="sec" data-shots="cm-cards,cm-2,cm-3">
+<div class="k">Phase 2</div>
+<h2>Make optimisation visible</h2>
+<p>With data we could trust, the card page moved from passive tracking to active help: progress towards each cap and minimum spend, reminders for annual fees and benefits, and transaction details people can check for themselves.</p>
+<figure><img alt="Before and after of the card page: one generic cap ring before, separate category caps and minimum spend after" loading="lazy" src="img/beforeafter-l.jpg"/><figcaption>Before, every card followed the same logic. After, each category shows its own cap and minimum spend.</figcaption></figure>
+<div class="phones three">
+<figure class="ph"><div class="phone"><img alt="Your cards: every linked card with days left in the cycle and what is left to its bonus cap" loading="lazy" src="img/screens/cm-cards.jpg"/></div><figcaption>All your cards at a glance: days left and room left to each cap.</figcaption></figure>
+<figure class="ph"><div class="phone"><img alt="Bonus tracker with minimum spend progress" loading="lazy" src="img/screens/cm-2.jpg"/></div><figcaption>A bonus tracker for cards with minimum-spend rules.</figcaption></figure>
+<figure class="ph"><div class="phone"><img alt="Transaction expanded to show merchant code, country and posting date" loading="lazy" src="img/screens/cm-3.jpg"/></div><figcaption>Tap a transaction to see its merchant code, country and posting date, with a way to flag errors.</figcaption></figure>
+</div>
+</section>
+<section class="sec" data-shots="cm-1,cm-2,cm-3">
+<div class="k">Impact</div>
+<h2>Engagement that stayed after the spike</h2>
+<dl class="imp">
+<div><dt>Weekly card page viewers</dt><dd>more than 2x</dd></div>
+<div><dt>Cards linked per day</dt><dd>+167%</dd></div>
+<div><dt>New-user week-2 retention</dt><dd>+9 pts</dd></div>
+</dl>
+<p>Engagement held after the launch spike, which told us accurate tracking was building a habit, not just curiosity.</p>
+<blockquote><span class="qt">"a much better way of doing things"</span><cite>TheMileLion, on support for complex cards like UOB PPV and UOB VS</cite></blockquote>
+</section>
+<section class="sec" data-shots="cm-1,cm-2,cm-3">
+<div class="k">What I learned</div>
+<h2>Trust is the feature</h2>
+<ul class="learn">
+<li><b>Accuracy first.</b> Reliable data drove engagement more than any feature we could have added on top.</li>
+<li><b>Complexity is the opportunity.</b> The rules everyone else simplifies are exactly what mile chasers need help with.</li>
+<li><b>Visibility changes behaviour.</b> Once people could see their caps, they started spending differently.</li>
+</ul>
+<p style="margin-top:20px">Next: AI-powered spend insights, issuer campaigns inside Card Maximiser, and coverage for Mastercard and Amex.</p>
+</section>
+</article>
+</div>
+<a class="next" href="cs-heymax-first.html"><small>Next case study</small><b>A membership people don't feel punished by</b></a>
+<footer class="mini"><span>Cheryl Chai, Singapore</span><a href="index.html">All work</a></footer>
+</div>
+<script src="decode.js"></script>
+<script src="reveal.js"></script>
+<script>document.querySelectorAll('.quote, .qt').forEach(n => Decode(n, {onView: true, hover: false})); Decode(document.querySelector('.intro h1')); document.querySelectorAll('.sec h2').forEach(h => Decode(h, {intro: false}));</script>
+</body>
+</html>
