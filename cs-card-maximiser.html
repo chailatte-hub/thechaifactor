@@ -25,7 +25,6 @@
 <div><h2>Results</h2><ul><li><b>22 → 80%</b>linked Visa cards tracked accurately</li><li><b>+167%</b>cards linked per day</li><li><b>+9 pts</b>new-user week-2 retention</li></ul></div>
 </div>
 </section>
-<figure class="hero-img body"><img src="img/covers/card-2026.jpg" alt=""></figure>
 <div class="body">
 <article>
 <section class="sec" data-shots="cm-0">
@@ -56,11 +55,8 @@
 <h2>Accuracy before growth</h2>
 <p>I broke every card's T&Cs down into the seven building blocks above, and worked through them with our engineer to decide how a rule should be stored, so one card could carry several bonus categories, caps and spend tiers at once.</p>
 <p>Take a card with two bonus categories, overseas spend and petrol & contactless. Each has its own minimum spend and its own cap. In the old engine that was one generic cap, so the tracker was wrong whenever someone spent in only one category. In the new one, each category is its own rule, and the card page shows each one separately: how far to the minimum, and how much room is left before the cap.</p>
-<div class="pair">
-<div><div class="dec" style="margin-top:0"><small>Decision</small><p><b>Review rules before they go live.</b> We built tooling to upload a card's T&amp;Cs, generate test cases and review rule changes before publishing them. I designed the review flow, and before each card went live we tested it for real: the team used the cards we owned and checked every transaction against what the tracker showed.</p><p>Trade-off: phase 1 shipped no new user-facing features.</p></div>
-<p>Accuracy went from 22% to 80% of linked Visa cards, which gave us the foundation for everything after.</p></div>
-<figure class="ph"><div class="phone"><img alt="The new card page with separate caps for overseas spend and petrol" loading="lazy" src="img/screens/cm-1.jpg?v=6"/></div><figcaption>One card, several bonus categories, each with its own cap and minimum spend.</figcaption></figure>
-</div>
+<div class="dec"><small>Decision</small><p><b>Review rules before they go live.</b> We built tooling to upload a card's T&amp;Cs, generate test cases and review rule changes before publishing them. I designed the review flow, and before each card went live we tested it for real: the team used the cards we owned and checked every transaction against what the tracker showed.</p><p>Trade-off: phase 1 shipped no new user-facing features.</p></div>
+<p>Accuracy went from 22% to 80% of linked Visa cards, which gave us the foundation for everything after.</p>
 </section>
 <section class="sec" data-shots="cm-cards,cm-2,cm-3">
 <div class="k">Phase 2</div>
