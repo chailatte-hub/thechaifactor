@@ -46,9 +46,9 @@ article{padding:0 0 8vh}
 .dec p{margin:0 0 6px}
 .dec p:last-child{margin:0}
 .imp{margin:24px 0;display:grid;gap:0;max-width:580px}
-.imp div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.imp dt{color:#4a4945}
-.imp dd{margin:0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.imp div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.imp dt{color:#4a4945;flex:1;min-width:0}
+.imp dd{margin:0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;text-align:right}
 blockquote{margin:30px 0;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.025em;max-width:24ch}
 blockquote cite{display:block;font-family:Geist,system-ui,sans-serif;font-style:normal;font-size:15px;color:var(--soft);margin-top:10px;letter-spacing:0}
 .learn{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:18px;max-width:58ch}
