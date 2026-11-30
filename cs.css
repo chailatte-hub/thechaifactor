@@ -78,4 +78,4 @@ figure.ph figcaption{text-align:center}
 .steps li b{font-weight:600;color:var(--red)}
 .steps li span{color:#4a4945}
 .phones.three{grid-template-columns:repeat(3,minmax(0,220px))}
-@media(max-width:640px){.phones.three{grid-template-columns:repeat(2,minmax(0,1fr))}.phones.three figure:first-child{grid-column:1/-1;max-width:62%;margin:0 auto}}
+@media(max-width:640px){.phones.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
