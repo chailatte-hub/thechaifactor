@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cheryl Chai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A plain, text-led page: one sentence about me, then the work. Screens sit on white, no panels. */
+:root{--ink:#111;--soft:#767676;--line:#ececec}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf7;color:var(--ink);font:18px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+nav{display:flex;justify-content:space-between;gap:16px;padding:28px 0;font-size:16px}
+nav a{text-decoration:none}
+nav .links{display:flex;gap:24px;color:var(--soft)}
+nav .links a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:clamp(72px,14vh,160px) 0 clamp(80px,14vh,160px);max-width:18ch}
+.project{padding:0 0 clamp(88px,12vw,150px)}
+.shots{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin:0 0 clamp(32px,4vw,48px)}
+.shot{width:min(250px,30%);padding:7px;border-radius:38px;background:#111;flex:none}
+.shot img{display:block;width:100%;height:auto;border-radius:31px}
+.project .txt{max-width:640px}
+.project h2{font-size:clamp(22px,2vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin:0 0 10px}
+.project h2 span{color:var(--soft)}
+.project p{margin:0 0 14px;color:#3b3b3b}
+.more{font-weight:500;text-underline-offset:4px}
+.archive{border-top:1px solid var(--line);padding:56px 0 88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.archive h3{font-size:16px;font-weight:500;color:var(--soft);margin:0}
+.archive ul{list-style:none;margin:0;padding:0}
+.archive li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.archive li a{text-decoration:none}
+.archive li a:hover{text-decoration:underline;text-underline-offset:4px}
+.archive li span{color:var(--soft);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:28px 0 56px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--soft)}
+@media(max-width:700px){
+  body{font-size:17px}
+  .shot{width:46%}
+  .shot:nth-child(3){display:none}
+  .shot{border-radius:28px;padding:5px}
+  .shot img{border-radius:23px}
+  .archive{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+
+/* left and right: words on the left, screens on the right, lots of air */
+.project{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:clamp(40px,7vw,110px);align-items:center;padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
+.project .txt{grid-column:1;grid-row:1;max-width:400px}
+.project .shots{grid-column:2;grid-row:1;justify-content:flex-end;margin:0}
+.project .shot{width:min(230px,47%)}
+.project .shot:nth-child(3){display:none}
+.project h2{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.project h2 span{font-size:.8em}
+.project p{font-size:17px}
+h1{margin-bottom:clamp(40px,8vh,96px)}
+@media(max-width:800px){.project{grid-template-columns:minmax(0,1fr);row-gap:32px}.project .shots{grid-row:1;justify-content:center}.project .txt{grid-row:2}}
+.vswitch{position:fixed;right:16px;top:16px;z-index:50;display:flex;gap:2px;background:#111;border-radius:999px;padding:4px}
+.vswitch a{color:#fff;text-decoration:none;font:500 14px Geist,system-ui,sans-serif;padding:7px 13px;border-radius:999px}
+.vswitch a[aria-current]{background:#fff;color:#111}
+
+/* alternate sides */
+.project:nth-of-type(even) .txt{grid-column:2}
+.project:nth-of-type(even) .shots{grid-column:1;justify-content:flex-start}
+.project:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+@media(max-width:800px){.project:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.project:nth-of-type(even) .txt,.project:nth-of-type(even) .shots{grid-column:1}.project:nth-of-type(even) .shots{justify-content:center}}
+</style>
+</head>
+<body>
+<nav class="vswitch" aria-label="Versions"><a href="index.html">A</a><a href="simple.html" aria-current="page">B</a><a href="c.html">C</a></nav>
+<div class="wrap">
+  <nav><a href="simple.html"><b style="font-weight:600">Cheryl Chai</b></a><div class="links"><a href="#archive">Archive</a><a href="mailto:cherylchaixy@gmail.com">Email</a><a href="https://www.linkedin.com/in/cherylchai/">LinkedIn</a></div></nav>
+
+  <h1>Cheryl Chai is the founding product designer at HeyMax, previously Ninja Van.</h1>
+
+  <section class="project">
+    <div class="shots">
+      <div class="shot"><img src="img/screens/cm-1.jpg" alt="Bonus caps tracked per category"></div>
+      <div class="shot"><img src="img/screens/cm-2.jpg" alt="A bonus tracker for minimum-spend cards"></div>
+      <div class="shot"><img src="img/screens/cm-3.jpg" alt="Transaction details with merchant codes"></div>
+    </div>
+    <div class="txt">
+      <h2>Card Maximiser <span>Reward tracking for miles cards</span></h2>
+      <p>Tracking was right 22% of the time. I led the rebuild, and accuracy reached 80%.</p>
+      <a class="more" href="cs-card-maximiser.html">See more</a>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="shots">
+      <div class="shot"><img src="img/screens/fs-1.jpg" alt="Flight search on the home screen" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/fs-3.jpg" alt="Flexible search filters" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/fs-4.jpg" alt="Booking options with the best value marked" loading="lazy"></div>
+    </div>
+    <div class="txt">
+      <h2>Flight search <span>Award seats across programmes, in one search</span></h2>
+      <p>86% search conversion and 35% weekly retention at launch.</p>
+      <a class="more" href="cs-flight-search.html">See more</a>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="shots">
+      <div class="shot"><img src="img/screens/hf-1.jpg" alt="A new member's miles pool" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/hf-2.jpg" alt="The Gold membership page" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/hf-3.jpg" alt="Choosing a tier" loading="lazy"></div>
+    </div>
+    <div class="txt">
+      <h2>HeyMax First <span>Fly now, earn the miles back later</span></h2>
+      <p>I led UX and copy. After a missed launch, members drawing miles grew 6x in a month.</p>
+      <a class="more" href="cs-heymax-first.html">See more</a>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="shots">
+      <div class="shot"><img src="img/screens/r2-home.jpg" alt="The 2026 home screen" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/r2-earn.jpg" alt="The 2026 Earn screen" loading="lazy"></div>
+      <div class="shot"><img src="img/screens/r2-redeem.jpg" alt="The 2026 Redeem screen" loading="lazy"></div>
+    </div>
+    <div class="txt">
+      <h2>HeyMax brand and Inflight <span>A rebrand and the system behind it</span></h2>
+      <p>From a bank-like miles app to a travel companion, with Inflight, the system the team builds from.</p>
+      <a class="more" href="cs-rebuild.html">See more</a>
+    </div>
+  </section>
+
+  <section class="archive" id="archive">
+    <h3>Archive</h3>
+    <ul>
+      <li><a href="https://www.thechaifactor.com/work/akira-design-system/">Akira design system, Ninja Van</a><span>2022–24</span></li>
+      <li><a href="https://www.thechaifactor.com/work/improving-reports-on-dash/">Ninja Dash reports</a><span>2022–23</span></li>
+      <li><a href="https://www.thechaifactor.com/work/wuxiaworld/">Wuxiaworld</a><span>2022</span></li>
+      <li><a href="https://www.thechaifactor.com/work/the-golden-duck/">The Golden Duck and agency work</a><span>2020–22</span></li>
+    </ul>
+  </section>
+
+  <footer><span>Singapore</span><span><a href="mailto:cherylchaixy@gmail.com">cherylchaixy@gmail.com</a></span></footer>
+</div>
+<script>document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});</script>
+</body>
+</html>
