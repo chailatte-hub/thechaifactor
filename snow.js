@@ -50,7 +50,7 @@
       const y2 = ridgeAt(back, Math.max(0, Math.min(W - 1, x + 10)));
       const ang = Math.max(-0.7, Math.min(0.7, Math.atan2(y2 - ridgeAt(back, Math.max(0, Math.min(W - 1, x - 10))), 20)));
       if (!reduce && Math.random() < 0.7) spray.push({x: x - Math.cos(ang) * cell * 1.6, y: y + cell * 0.6, vx: -20 - Math.random() * 40, vy: -30 - Math.random() * 40, age: 0, life: 0.5 + Math.random() * 0.5});
-      ctx.save(); ctx.globalAlpha = 0.5; ctx.translate(x, y); ctx.rotate(ang);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
       ctx.font = `700 ${cell * 1.5}px "Geist Mono", ui-monospace, monospace`; ctx.fillStyle = RED;
       const S = [' o ', '/|\\', '/ \\'], lh = cell * 1.4;
       S.forEach((line, i) => ctx.fillText(line, 0, -lh * (3 - i)));
