@@ -25,7 +25,6 @@ article{padding:0 0 8vh}
 .round b{font-size:15px;font-weight:600;color:var(--red)}
 .round span{font-size:15px;color:var(--soft)}
 .round+.sec{padding-top:clamp(12px,1.5vw,20px)}
-.quote,.sec .quote{font-family:var(--display);font-size:clamp(20px,1.9vw,24px);line-height:1.35;letter-spacing:-.015em;font-weight:500;margin:4px 0 22px;max-width:40ch;color:var(--red)}
 .note{font-size:15px;color:var(--soft);margin-top:20px}
 
 .bars{display:grid;gap:14px;margin:26px 0;max-width:520px}
@@ -49,7 +48,7 @@ article{padding:0 0 8vh}
 .imp div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
 .imp dt{color:#4a4945;flex:1;min-width:0}
 .imp dd{margin:0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;text-align:right}
-blockquote{margin:30px 0;font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.025em;max-width:24ch}
+blockquote{margin:8px 0 24px;font-family:var(--display);font-size:clamp(20px,1.9vw,24px);line-height:1.35;letter-spacing:-.015em;font-weight:500;max-width:40ch;color:var(--red)}
 blockquote cite{display:block;font-family:Geist,system-ui,sans-serif;font-style:normal;font-size:15px;color:var(--soft);margin-top:10px;letter-spacing:0}
 .learn{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:18px;max-width:58ch}
 .learn li{color:#3a3936}
