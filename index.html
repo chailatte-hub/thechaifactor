@@ -159,8 +159,10 @@
 <script>
   const hero = document.querySelector('.hero');
   const hbarEl=document.querySelector('.hbar');const setHb=()=>hero.style.setProperty('--hbar',hbarEl.offsetHeight+'px');setHb();addEventListener('resize',setHb);
-  Decode(document.getElementById('say'), {host: hero, still: 3, subtle: true, cycle: {match: 'effortless', words: ['effortless', 'intuitive', 'obvious', 'calm', 'fun']}});
+  Decode(document.getElementById('say'), {host: hero, intro: 'cyc', subtle: true, cycle: {match: 'effortless', words: ['effortless', 'intuitive', 'obvious', 'calm', 'fun']}});
   Snow(document.getElementById('snow'), {host: hero});
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
   document.querySelectorAll('.dt').forEach(h => Decode(h, {intro: false}));
 </script>
 </body>
