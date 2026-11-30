@@ -14,25 +14,27 @@
       word.textContent = '';
       for (const ch of w) {
         const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; word.appendChild(c);
-        L.push({el: c, ch, ox: 0, oy: 0, cx: 0, cy: 0, until: delay, sym: false, word, pick: Math.random() < 0.35});
+        L.push({el: c, ch, ox: 0, oy: 0, cx: 0, cy: 0, until: delay, sym: false, word, pick: Math.random() < 0.35, still: word.dataset.still === '1'});
       }
     };
     const cycles = opt.cycles || (opt.cycle ? [opt.cycle] : []);
     const cycEls = cycles.map(() => null);
     text.split(' ').forEach((w, i, arr) => {
       const word = document.createElement('span'); word.className = 'w'; word.setAttribute('aria-hidden', 'true');
+      if (i < (opt.still || 0)) word.dataset.still = '1';
       cycles.forEach((c, k) => { if (w === c.match && !cycEls[k]) { word.classList.add('cyc'); cycEls[k] = word; } });
       fill(word, w, 0);
       h.appendChild(word); if (i < arr.length - 1) h.appendChild(document.createTextNode(' '));
     });
     const measure = () => { const hr = h.getBoundingClientRect(); for (const l of L) { const r = l.el.getBoundingClientRect(); l.cx = r.left - hr.left + r.width / 2 - l.ox; l.cy = r.top - hr.top + r.height / 2 - l.oy; } };
     const sym = (l, on) => { if (on) { l.el.textContent = rnd(); l.el.classList.add('s'); } else if (l.sym) { l.el.textContent = l.ch; l.el.classList.remove('s'); } l.sym = on; };
-    const scramble = (list, spread) => { const now = performance.now() - t0; list.forEach((l, i) => { l.until = now + 150 + Math.random() * spread + i * 8; sym(l, true); }); };
+    const scramble = (list, spread) => { const now = performance.now() - t0; list.filter(l => !l.still).forEach((l, i) => { l.until = now + 150 + Math.random() * spread + i * 8; sym(l, true); }); };
     function frame() {
       if (!running) return;
       const t = performance.now() - t0, hr = h.getBoundingClientRect(), mx = mouse.x - hr.left, my = mouse.y - hr.top;
       const R = opt.subtle ? Math.max(40, Math.min(70, hr.height * 0.22)) : Math.max(90, Math.min(160, hr.height * 0.5));
       for (const l of L) {
+        if (l.still) continue;
         const dx = l.cx - mx, dy = l.cy - my, d = Math.hypot(dx, dy), near = opt.hover !== false && d < R;
         let tx = 0, ty = 0;
         if (near) { const f = (1 - d / R) * Math.min(opt.subtle ? 8 : 34, hr.height * 0.12); tx = dx / (d || 1) * f; ty = dy / (d || 1) * f; }
