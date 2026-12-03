@@ -23,7 +23,7 @@
 .hat:nth-child(4n+3){transform:rotate(-.4deg)}
 .hat:nth-child(4n){transform:rotate(.9deg)}
 .hat:hover{transform:rotate(0) translateY(-4px);border-color:var(--red)}
-.hat.pic{overflow:hidden;border-color:transparent;justify-content:flex-end;background:#fff}.hat .snap{position:absolute;inset:0;z-index:0}.hat .snap img{display:block;width:100%;height:100%;object-fit:cover}.hat .snap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.72) 0%,rgba(10,8,6,.35) 32%,rgba(10,8,6,0) 55%)}.hat.pic>div:last-child,.hat.pic i{position:relative;z-index:1}.hat.pic b{color:#fff}.hat.pic span{color:rgba(255,255,255,.85)}.hat.pic i{position:absolute;color:rgba(255,255,255,.85)}
+.hat.pic{overflow:hidden;border-color:transparent;justify-content:flex-end;background:#fff}.hat .snap{position:absolute;inset:0;z-index:0}.hat .snap img,.hat .snap video{display:block;width:100%;height:100%;object-fit:cover}.hat .snap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.72) 0%,rgba(10,8,6,.35) 32%,rgba(10,8,6,0) 55%)}.hat.pic>div:last-child,.hat.pic i{position:relative;z-index:1}.hat.pic b{color:#fff}.hat.pic span{color:rgba(255,255,255,.85)}.hat.pic i{position:absolute;color:rgba(255,255,255,.85)}
 .hat pre{margin:26px 0 0;font:600 15px/1.25 "Geist Mono",ui-monospace,monospace;color:var(--red);white-space:pre;min-height:96px}
 .hat b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.15;margin-top:20px}
 .hat span{display:block;font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
@@ -72,11 +72,7 @@
 <div class="hat pic" tabindex="-1"><i>summer</i><div class="snap"><img src="img/me-wake.jpg?v=2" alt="Cheryl wakesurfing at sunset"></div><div><b>Wakesurfer</b><span>Behind a boat since 2023, chasing the sun.</span></div></div>
 <div class="hat pic" tabindex="-1"><i>weekends</i><div class="snap"><img src="img/me-camera.jpg?v=3" alt="Cheryl smiling, holding a Minolta film camera"></div><div><b>Photographer</b><span>Polaroids, shoots, and sometimes on the other side of the camera.</span></div></div>
 <div class="hat pic" tabindex="-1"><i>always</i><div class="snap"><img src="img/me-dune.jpg?v=3" alt="Cheryl lying back on a sand dune, laughing"></div><div><b>Traveller</b><span>Italy, Bangkok, Japan, and wherever miles take me next.</span></div></div>
-<div class="hat" tabindex="-1"><a class="out" href="https://cherylchai.com">cherylchai.com ↗</a><pre>   _______
-  /_______\
-   | | | |
-   |_|_|_|
-  [_______]</pre><div><b>Museum curator</b><span>Of one museum: mine. My hobbies, hung as artworks.</span></div></div>
+<div class="hat pic" tabindex="-1"><a class="out" href="https://cherylchai.com">cherylchai.com ↗</a><div class="snap"><video src="img/me-film.mp4" poster="img/me-film.jpg" autoplay muted loop playsinline aria-label="A short film clip of Cheryl filming herself in a mirror"></video></div><div><b>Museum curator</b><span>Of one museum: mine. My hobbies, hung as artworks.</span></div></div>
   </div>
   </header>
 
@@ -138,5 +134,6 @@
   layout();
 </script>
 <script>document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});</script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".snap video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});</script>
 </body>
 </html>
