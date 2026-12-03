@@ -48,7 +48,7 @@
 .deck .hat.gone{transform:translateX(120%) rotate(18deg)!important;opacity:0}
 .deck .hat:hover{border-color:var(--line)}
 .deck .hat.top1:hover{border-color:var(--red)}
-.deck .hat:not(.top1)>*{visibility:hidden}
+.deck .hat:not(.top1)>*{visibility:hidden}.deck .hat.pic:not(.top1)>.snap{visibility:visible}.deck .hat.pic:not(.top1) .snap::after{background:rgba(10,8,6,.12)}
 .count{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:14px;color:var(--faint)}
 .count span{color:var(--red);font-weight:500}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.deck{max-width:380px;width:100%;margin:12px auto 0}}
