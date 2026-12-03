@@ -23,7 +23,7 @@
 .hat:nth-child(4n+3){transform:rotate(-.4deg)}
 .hat:nth-child(4n){transform:rotate(.9deg)}
 .hat:hover{transform:rotate(0) translateY(-4px);border-color:var(--red)}
-.hat .snap{flex:1;min-height:0;margin:26px 0 0;border-radius:14px;overflow:hidden;background:#cfe0ea}.hat .snap img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hat.pic{overflow:hidden;border-color:transparent;justify-content:flex-end;background:#fff}.hat .snap{position:absolute;inset:0;z-index:0}.hat .snap img{display:block;width:100%;height:100%;object-fit:cover}.hat .snap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.72) 0%,rgba(10,8,6,.35) 32%,rgba(10,8,6,0) 55%)}.hat.pic>div:last-child,.hat.pic i{position:relative;z-index:1}.hat.pic b{color:#fff}.hat.pic span{color:rgba(255,255,255,.85)}.hat.pic i{position:absolute;color:rgba(255,255,255,.85)}
 .hat pre{margin:26px 0 0;font:600 15px/1.25 "Geist Mono",ui-monospace,monospace;color:var(--red);white-space:pre;min-height:96px}
 .hat b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.15;margin-top:20px}
 .hat span{display:block;font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
@@ -67,11 +67,11 @@
     <div class="tx"><h1 id="hi">Part-time product designer.</h1>
     <p class="lead">Okay, full-time product designer. But I also wear a lot of hats, and every one of them makes me a better designer. Tap the deck to <em>flip through them</em>.</p></div>
     <div class="deck" id="deck" role="button" tabindex="0" aria-label="Hats I wear. Press to see the next one.">
-<div class="hat" tabindex="-1"><i>day job</i><div class="snap"><img src="img/me-work.jpg" alt="Cheryl working on a laptop at an outdoor desk"></div><div><b>Product designer</b><span>Founding designer at HeyMax. Before that, Ninja Van and Eightfour.</span></div></div>
-<div class="hat" tabindex="-1"><i>past life</i><div class="snap"><img src="img/me-snow.jpg" alt="Cheryl in snow gear among frosted trees, mittens up"></div><div><b>Snowboarder</b><span>Last seen in Aizu. Mostly upright, occasionally face first in the snow.</span></div></div>
-<div class="hat" tabindex="-1"><i>summer</i><div class="snap"><img src="img/me-wake.jpg" alt="Cheryl wakesurfing at sunset"></div><div><b>Wakesurfer</b><span>Behind a boat since 2023, chasing the sun.</span></div></div>
-<div class="hat" tabindex="-1"><i>weekends</i><div class="snap"><img src="img/me-camera.jpg" alt="Cheryl smiling over her shoulder, holding a film camera"></div><div><b>Photographer</b><span>Polaroids, shoots, and sometimes on the other side of the camera.</span></div></div>
-<div class="hat" tabindex="-1"><i>always</i><div class="snap"><img src="img/me-dune.jpg?v=2" alt="Cheryl lying back on a sand dune, laughing"></div><div><b>Traveller</b><span>Italy, Bangkok, Japan, and wherever miles take me next.</span></div></div>
+<div class="hat pic" tabindex="-1"><i>day job</i><div class="snap"><img src="img/me-work.jpg?v=2" alt="Cheryl working on a laptop at an outdoor desk"></div><div><b>Product designer</b><span>Founding designer at HeyMax. Before that, Ninja Van and Eightfour.</span></div></div>
+<div class="hat pic" tabindex="-1"><i>past life</i><div class="snap"><img src="img/me-snow.jpg?v=2" alt="Cheryl in snow gear among frosted trees, mittens up"></div><div><b>Snowboarder</b><span>Last seen in Aizu. Mostly upright, occasionally face first in the snow.</span></div></div>
+<div class="hat pic" tabindex="-1"><i>summer</i><div class="snap"><img src="img/me-wake.jpg?v=2" alt="Cheryl wakesurfing at sunset"></div><div><b>Wakesurfer</b><span>Behind a boat since 2023, chasing the sun.</span></div></div>
+<div class="hat pic" tabindex="-1"><i>weekends</i><div class="snap"><img src="img/me-camera.jpg?v=2" alt="Cheryl smiling over her shoulder, holding a film camera"></div><div><b>Photographer</b><span>Polaroids, shoots, and sometimes on the other side of the camera.</span></div></div>
+<div class="hat pic" tabindex="-1"><i>always</i><div class="snap"><img src="img/me-dune.jpg?v=3" alt="Cheryl lying back on a sand dune, laughing"></div><div><b>Traveller</b><span>Italy, Bangkok, Japan, and wherever miles take me next.</span></div></div>
 <div class="hat" tabindex="-1"><a class="out" href="https://cherylchai.com">cherylchai.com ↗</a><pre>   _______
   /_______\
    | | | |
